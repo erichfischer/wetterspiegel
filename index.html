@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wetter Spiegel bei Bern · Weather &amp; Climate Dashboard</title>
+  <meta name="description" content="Live weather observations, high-resolution time series, 10-year climate comparison (2016–2026), and station records for Spiegel bei Bern (Station Albitweg).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☀️</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+</head>
+<body>
+  <iframe id="mp-bridge" src="https://www.meteoplug.com/cgi-bin/meteochart.cgi?draw=eae3e6e6e3f1bdbebeb2aebf81ac77f9acb8b4b8a9b0bef9beb6bda1b7" style="width:0;height:0;border:0;position:absolute;visibility:hidden" aria-hidden="true" tabindex="-1"></iframe>
+
+  <div class="app-wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">☀</div>
+        <div>
+          <h1 id="lbl-title">Wetter Spiegel bei Bern</h1>
+          <div class="brand-sub">
+            <span class="live-dot"></span>
+            <span id="lbl-sub">Station Albitweg (Davis Vantage) · Archiv seit Nov. 2016</span>
+            <span>·</span>
+            <span id="lbl-updated">Lade Live-Daten …</span>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a href="https://wetterspiegel.wordpress.com/" class="pill-btn" id="btn-back-wp" style="display:none">← WordPress</a>
+        <button class="pill-btn" id="btn-refresh">↻ Aktualisieren</button>
+        <button class="pill-btn" id="btn-lang">DE · EN</button>
+        <button class="pill-btn" id="btn-theme">☀ Light</button>
+      </div>
+    </header>
+
+    <nav id="nav-tabs" class="nav-tabs"></nav>
+    <main id="view-container">
+      <div class="panel" style="text-align:center;padding:48px 20px;color:var(--text-muted)">
+        Verbinde mit Wetterstation Albitweg …
+      </div>
+    </main>
+    <footer class="footer-bar">
+      Wetter Spiegel bei Bern (Albitweg) · Live &amp; Archive Data (2016–2026)
+    </footer>
+  </div>
+
+  <script>
+    window.__WS_CFG__ = {
+      liveUrl: "/cgi-bin/meteochart.cgi?draw=aea7a9a9adbdf2f2edf5ffc4d4cac8fad6d385d0c4c8fcedf4fab5f2faf1e5f3",
+      seriesUrl: "/cgi-bin/meteochart.cgi?draw=6d6b6a6d667913040b11011639061c080e351a1f4114000c0011080671363e35293f",
+      recordsUrl: "/cgi-bin/meteochart.cgi?draw=86858e82809fdeded9dbe1cca4b3ada0a1729bb0b5e7b2dad6decfd2dc97d0d4dfc7d1"
+    };
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
