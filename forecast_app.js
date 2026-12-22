@@ -788,14 +788,21 @@
       z: 2
     });
 
+    const prLegend = [
+      FC.t("rainLbl") + " (mm/h)",
+      FC.t("snowLbl") + " (mm/h)",
+      FC.t("sleetLbl") + " (mm/h)",
+      FC.t("pointFc") + " (mm/h)",
+      FC.t("popLbl") + " (%)"
+    ];
     chart.setOption({
       backgroundColor: "transparent",
       tooltip: { trigger: "axis", backgroundColor: cc.tipBg, borderColor: cc.border, textStyle: { color: cc.text, fontSize: 11.5 } },
-      legend: { top: 0, textStyle: { color: cc.text, fontSize: 11 } },
+      legend: { top: 0, textStyle: { color: cc.text, fontSize: 11 }, data: prLegend },
       grid: { left: 50, right: 48, top: 32, bottom: 28 },
       xAxis: FC.makeTimeAxis(rows, cc, true),
       yAxis: [
-        { type: "value", name: "mm/h", min: 0, axisLabel: { color: cc.muted, fontSize: 10 }, splitLine: { lineStyle: { color: cc.grid } } },
+        { type: "value", name: "mm/h", min: 0, max: (v) => Math.max(2.0, +(v.max * 1.15).toFixed(1)), axisLabel: { color: cc.muted, fontSize: 10 }, splitLine: { lineStyle: { color: cc.grid } } },
         { type: "value", name: "PoP %", min: 0, max: 100, interval: 50, axisLabel: { color: cc.muted, fontSize: 9 }, splitLine: { show: false } }
       ],
       dataZoom: [{ type: "inside", start: startPct, end: endPct }],
@@ -868,10 +875,11 @@
       });
     }
 
+    const wLegend = [FC.t("windLbl") + " (km/h)", FC.t("gustLbl") + " (km/h)", FC.t("pointFc") + " Böe"];
     chart.setOption({
       backgroundColor: "transparent",
       tooltip: { trigger: "axis", backgroundColor: cc.tipBg, borderColor: cc.border, textStyle: { color: cc.text, fontSize: 11.5 } },
-      legend: { top: 0, textStyle: { color: cc.text, fontSize: 11 } },
+      legend: { top: 0, textStyle: { color: cc.text, fontSize: 11 }, data: wLegend },
       grid: { left: 50, right: 48, top: 32, bottom: 48 },
       xAxis: FC.makeTimeAxis(rows, cc, true),
       yAxis: { type: "value", name: "km/h", min: 0, max: Math.ceil(arrowY * 1.08), axisLabel: { color: cc.muted, fontSize: 10 }, splitLine: { lineStyle: { color: cc.grid } } },
@@ -1084,7 +1092,7 @@
       legend: { top: 0, textStyle: { color: cc.text, fontSize: 11 } },
       grid: { left: 48, right: 20, top: 34, bottom: 28 },
       xAxis: FC.makeTimeAxis(bA.rows, cc, true),
-      yAxis: { type: "value", name: "mm/h", min: 0, axisLabel: { color: cc.muted }, splitLine: { lineStyle: { color: cc.grid } } },
+      yAxis: { type: "value", name: "mm/h", min: 0, max: (v) => Math.max(2.0, +(v.max * 1.15).toFixed(1)), axisLabel: { color: cc.muted }, splitLine: { lineStyle: { color: cc.grid } } },
       dataZoom: [{ type: "inside" }],
       series: [
         { name: nA, type: "bar", data: bA.rows.map((r) => r.prMed), itemStyle: { color: "#38bdf8" } },
