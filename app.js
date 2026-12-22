@@ -10,6 +10,7 @@
       tabExplorer: "Zeitreihen-Explorer",
       tabClimate: "Klimavergleich (2016–2026)",
       tabRecords: "Stationsrekorde",
+      tabForecast: "Prognose (ICON-EPS)",
       temp: "Aussentemperatur",
       feelsLike: "Gefühlt",
       dewpoint: "Taupunkt",
@@ -110,6 +111,7 @@
       tabExplorer: "Time-Series Explorer",
       tabClimate: "Climate Comparison (2016–2026)",
       tabRecords: "Station Records",
+      tabForecast: "Forecast (ICON-EPS)",
       temp: "Outdoor Temperature",
       feelsLike: "Feels like",
       dewpoint: "Dew point",
@@ -1269,7 +1271,9 @@
       ["records", WS.t("tabRecords")]
     ];
     const nav = document.getElementById("nav-tabs");
-    nav.innerHTML = tabs.map(([id, lbl]) => `<button class="tab-btn ${WS.state.tab === id ? "active" : ""}" data-tab="${id}">${lbl}</button>`).join("");
+    nav.innerHTML =
+      tabs.map(([id, lbl]) => `<button class="tab-btn ${WS.state.tab === id ? "active" : ""}" data-tab="${id}">${lbl}</button>`).join("") +
+      `<a href="forecast.html?theme=${WS.state.theme}" class="tab-btn" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">${WS.t("tabForecast")}</a>`;
     nav.querySelectorAll("[data-tab]").forEach((b) => {
       b.onclick = () => WS.switchTab(b.getAttribute("data-tab"));
     });
